@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free YouTube Monetization Progress Tracker & Channel Checker | Grow YT Views</title>
+  <meta name="description" content="Free YouTube channel monetization checker. Track your progress to 1,000 subscribers and 4,000 watch hours, check YouTube monetization on phone or desktop, see Partner Program requirements, and get a realistic date for monetization. Open source on GitHub." />
+  <meta name="keywords" content="youtube monetization progress tracker, youtube monetization progress tracker free, youtube monetization progress tracker github, youtube monetization progress tracker app, youtube monetization checker extension, youtube monetization checker extension free, youtube channel monetization checker, youtube monetization check, monetization checker, how to check youtube monetization on phone, youtube monetization requirements" />
+  <meta name="author" content="Grow YT Views" />
+  <link rel="canonical" href="https://growytviews.com/tools/youtube-monetization-tracker" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Free YouTube Monetization Progress Tracker & Channel Checker" />
+  <meta property="og:description" content="Track your journey to 1,000 subscribers and 4,000 watch hours. See how many days until YouTube monetization. Free, open source, no login." />
+  <meta property="og:url" content="https://growytviews.com/tools/youtube-monetization-tracker" />
+  <meta property="og:type" content="website" />
+
+  <!-- Schema.org: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "YouTube Monetization Progress Tracker",
+    "alternateName": ["YouTube Channel Monetization Checker", "YouTube Monetization Checker"],
+    "url": "https://growytviews.com/tools/youtube-monetization-tracker",
+    "description": "A free YouTube channel monetization checker. Tracks progress toward YouTube Partner Program eligibility (1,000 subscribers plus 4,000 watch hours) and estimates time to monetization.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "Grow YT Views",
+      "url": "https://growytviews.com"
+    }
+  }
+  </script>
+
+  <!-- Schema.org: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this YouTube monetization checker really free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. No signup, no card, no paywall. The full source is on GitHub, so you can also host it yourself for free."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I check YouTube monetization on phone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the YouTube Studio app on your phone, tap Analytics at the bottom, and note your watch hours plus subscribers. Then plug those numbers into this tool. The page works fine on mobile."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a YouTube monetization checker extension version?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not yet. A lot of creators search for a YouTube monetization checker extension free to use, because extensions feel quick. But most need access to your Google account. This web tool skips that problem entirely."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the tool open source on GitHub?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The full code for this YouTube monetization progress tracker sits on GitHub under an MIT licence. Star it, fork it, or open an issue if you want a new feature."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do I find my watch hours?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open YouTube Studio, then Analytics, then Overview. Watch time (hours) for the last 365 days is the number you need."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool store my data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Everything runs in your browser. Nothing is stored, logged, or sent to any server."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://growytviews.com" class="logo" aria-label="Grow YT Views Home">
+        <span class="logo-mark">▶</span>
+        <span class="logo-text">Grow YT <strong>Views</strong></span>
+      </a>
+      <nav class="nav">
+        <a href="https://growytviews.com" target="_blank" rel="noopener">Home</a>
+        <a href="https://growytviews.com/services" target="_blank" rel="noopener">Services</a>
+        <a href="https://growytviews.com/contact" target="_blank" rel="noopener">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">🎯 Free Creator Tool</span>
+      <h1>YouTube Monetization <span class="accent">Progress Tracker</span></h1>
+      <p class="subtitle">
+        A free <strong>youtube channel monetization checker</strong>. See how far you are from
+        <strong>1,000 subscribers</strong> and <strong>4,000 watch hours</strong>, and get a
+        realistic date for when your channel will qualify for the YouTube Partner Program.
+      </p>
+    </section>
+
+    <section class="tool-card" aria-label="Monetization calculator">
+      <div class="tool-card-header">
+        <div class="icon">📊</div>
+        <div>
+          <h2>Enter Your Channel Stats</h2>
+          <p>All data stays in your browser. Nothing is sent anywhere.</p>
+        </div>
+      </div>
+
+      <form id="tracker-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="subs">Current Subscribers</label>
+            <input type="number" id="subs" name="subs" min="0" placeholder="e.g. 420" required />
+            <small>From YouTube Studio → Dashboard</small>
+          </div>
+
+          <div class="field">
+            <label for="hours">Current Watch Hours (last 365 days)</label>
+            <input type="number" id="hours" name="hours" min="0" step="0.1" placeholder="e.g. 1200" required />
+            <small>Studio → Analytics → Overview → Watch time (hours)</small>
+          </div>
+
+          <div class="field">
+            <label for="dailySubs">Daily New Subscribers (avg.)</label>
+            <input type="number" id="dailySubs" name="dailySubs" min="0" step="0.1" placeholder="e.g. 5" required />
+            <small>Studio → Analytics → Audience → last 28 days ÷ 28</small>
+          </div>
+
+          <div class="field">
+            <label for="dailyHours">Daily New Watch Hours (avg.)</label>
+            <input type="number" id="dailyHours" name="dailyHours" min="0" step="0.1" placeholder="e.g. 8" required />
+            <small>Studio → Analytics → last 28 days ÷ 28</small>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Calculate My Progress →</button>
+          <button type="reset" class="btn btn-ghost" id="reset-btn">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <h2>Your Monetization Progress</h2>
+
+      <div class="progress-block">
+        <div class="progress-label">
+          <span>Subscribers</span>
+          <span id="subs-text">0 / 1,000</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="subs-fill"></div></div>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-label">
+          <span>Watch Hours</span>
+          <span id="hours-text">0 / 4,000</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="hours-fill"></div></div>
+      </div>
+
+      <div class="eta-grid">
+        <div class="eta-card">
+          <div class="eta-label">Days to 1,000 subs</div>
+          <div class="eta-value" id="eta-subs">—</div>
+        </div>
+        <div class="eta-card">
+          <div class="eta-label">Days to 4,000 watch hours</div>
+          <div class="eta-value" id="eta-hours">—</div>
+        </div>
+        <div class="eta-card eta-highlight">
+          <div class="eta-label">Estimated monetization in</div>
+          <div class="eta-value" id="eta-total">—</div>
+        </div>
+      </div>
+
+      <div id="verdict" class="verdict"></div>
+
+      <div class="cta-box">
+        <div class="cta-content">
+          <span class="cta-badge">🚀 Speed It Up</span>
+          <h3>Want to hit monetization faster?</h3>
+          <p>
+            Grow YT Views helps creators cross the 4,000 watch hours and 1,000 subscribers threshold
+            in weeks, not months. Real viewers, high retention, and watch-time packages built for
+            Indian creators.
+          </p>
+          <div class="cta-features">
+            <span>100% safe &amp; organic</span>
+            <span>UPI &amp; card payments</span>
+            <span>24/7 support</span>
+            <span>Monetization-ready</span>
+          </div>
+          <a href="https://growytviews.com/services" class="btn btn-primary" target="_blank" rel="noopener">
+            See Growth Packages →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== How to Check ===================== -->
+    <section class="info-card">
+      <h2>How to Check YouTube Monetization Status</h2>
+      <p>Most creators check their progress the long way, clicking through three or four YouTube Studio tabs. Here's the quick version, wherever you happen to be.</p>
+
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="how-step-num">1</div>
+          <h3>On your laptop</h3>
+          <p>Open YouTube Studio, click Analytics on the left, then open the Overview tab. Your watch time (in hours) and subscriber count for the last 365 days show up right there. Copy those two numbers.</p>
+        </div>
+
+        <div class="how-step">
+          <div class="how-step-num">2</div>
+          <h3>How to check YouTube monetization on phone</h3>
+          <p>Install the YouTube Studio app from Play Store or App Store. Tap Analytics at the bottom, then scroll until you see your subscribers and watch hours. Works the same on Android and iPhone. No desktop needed.</p>
+        </div>
+
+        <div class="how-step">
+          <div class="how-step-num">3</div>
+          <h3>Plug it into this tool</h3>
+          <p>Come back to the form above. Type in your subs, watch hours, and your average daily gain for each. You'll see exactly how many days of growth stand between you and the Partner Program.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== YPP Requirements ===================== -->
+    <section class="info-card">
+      <h2>YouTube Monetization Requirements (2026)</h2>
+      <p>Before you apply, your channel needs to meet every requirement on this list. Miss even one and your application gets held up.</p>
+      <ul class="check-list">
+        <li>1,000 subscribers minimum</li>
+        <li>4,000 valid public watch hours in the last 365 days, <em>or</em> 10 million Shorts views in the last 90 days</li>
+        <li>An active AdSense account linked to the channel</li>
+        <li>Compliance with YouTube's channel monetization policies</li>
+        <li>A home country where the Partner Program is actually available</li>
+        <li>2-Step Verification turned on for your Google account</li>
+        <li>No active Community Guidelines strikes</li>
+      </ul>
+      <p class="note">
+        The tool above doubles as a quick <strong>monetization checker</strong> for the first two
+        milestones. You won't get rejected for something small you missed.
+      </p>
+    </section>
+
+    <!-- ===================== Web Tool vs Extension vs App ===================== -->
+    <section class="info-card">
+      <h2>Web Tool vs Browser Extension vs Mobile App</h2>
+      <p>You'll see a few different types of monetization checkers while searching. Here's an honest take on each, so you can pick what actually fits you.</p>
+
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="compare-icon">🧩</div>
+          <h3>YouTube Monetization Checker Extension</h3>
+          <p>An extension lives inside Chrome or Firefox. The pitch is convenience. The catch? Most free extensions either show limited data, or ask for broad permissions on your Google account. That's a trade some creators aren't comfortable making.</p>
+          <p class="compare-note">Best for: people who don't mind giving account access.</p>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-icon">📱</div>
+          <h3>Mobile App (YouTube Studio)</h3>
+          <p>A YouTube monetization progress tracker app usually means a mobile app. These are handy on the go, but most of them require you to log in to your channel. They also come and go from the app stores. What you install this week may not be maintained next year.</p>
+          <p class="compare-note">Best for: quick status checks from your phone.</p>
+        </div>
+
+        <div class="compare-card compare-card-featured">
+          <div class="compare-icon">🌐</div>
+          <h3>This Free Web Tool</h3>
+          <p>Nothing to install. Nothing to log in to. You type four numbers, you get your answer, you close the tab. Same page works on laptop, tablet, or phone. And the whole thing is open source, so you can read every line of code before you trust it.</p>
+          <p class="compare-note">Best for: creators who want zero login and full privacy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GitHub + Community ===================== -->
+    <section class="info-card github-card">
+      <div class="github-grid">
+        <div>
+          <span class="pill">⭐ Open Source</span>
+          <h2>Available on GitHub</h2>
+          <p>
+            The full code for this <strong>youtube monetization progress tracker github</strong> project
+            sits under an MIT licence. Anyone can fork it, host their own copy on GitHub Pages, or open
+            a pull request to add new features.
+          </p>
+          <p>
+            Creators on Reddit (r/NewTubers, r/YouTubeGrowth, r/PartneredYoutube) often ask for tools
+            that are free, login-free, and don't harvest data. Open-source projects tick all three
+            boxes. That's why the code lives in public.
+          </p>
+          <p>
+            Want to add a Shorts views tracker, dark mode, or a Hindi version? Open an issue or send a
+            PR. Stars are appreciated.
+          </p>
+          <a href="https://github.com/growytviews/youtube-monetization-tracker" class="btn btn-ghost" target="_blank" rel="noopener">
+            View Repository on GitHub →
+          </a>
+        </div>
+        <div class="github-stats">
+          <div class="github-stat">
+            <div class="github-stat-num">Free</div>
+            <div class="github-stat-label">Forever, no paywall</div>
+          </div>
+          <div class="github-stat">
+            <div class="github-stat-num">MIT</div>
+            <div class="github-stat-label">Open licence</div>
+          </div>
+          <div class="github-stat">
+            <div class="github-stat-num">0</div>
+            <div class="github-stat-label">Data collected</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <details open>
+        <summary>Is this YouTube monetization checker really free?</summary>
+        <p>Yes. No signup, no card, no paywall. The full source is on GitHub, so you can host it yourself for free if you want.</p>
+      </details>
+
+      <details>
+        <summary>How do I check YouTube monetization on my phone?</summary>
+        <p>Open the YouTube Studio app on your phone, tap Analytics at the bottom, and note your watch hours and subscribers. Then type those numbers into the tool above on the same phone. The page is fully mobile-friendly.</p>
+      </details>
+
+      <details>
+        <summary>Is there a browser extension version of this tool?</summary>
+        <p>Not yet. A lot of creators search for a YouTube monetization checker extension (ideally free) because extensions feel quick to use. But most of them need access to your Google account. This web tool was built to avoid that trade-off. You keep full privacy, and you still get the same answer in ten seconds.</p>
+      </details>
+
+      <details>
+        <summary>Where do I find my watch hours?</summary>
+        <p>Open YouTube Studio, then Analytics, then Overview. "Watch time (hours)" over the last 365 days is the number you need.</p>
+      </details>
+
+      <details>
+        <summary>Why can't the tool pull my data automatically?</summary>
+        <p>Watch hours and subscriber growth are private YouTube Analytics data. No third-party tool (including TubeBuddy, VidIQ, or Social Blade) can access this without either you entering it yourself or granting OAuth access to your channel. This tool keeps your numbers 100% private. Nothing leaves your browser.</p>
+      </details>
+
+      <details>
+        <summary>How accurate is the days-to-monetization estimate?</summary>
+        <p>It's a linear projection based on your current daily growth. Real channel growth is usually non-linear. One viral video can change everything. Use the estimate as a realistic baseline, not a guarantee.</p>
+      </details>
+
+      <details>
+        <summary>Is the tool available on GitHub?</summary>
+        <p>Yes. The repo is public and open source under MIT. Star it, fork it, or drop an issue if you want a new feature. Link is in the GitHub section above.</p>
+      </details>
+
+      <details>
+        <summary>Do creators on Reddit actually use tools like this?</summary>
+        <p>Threads on r/NewTubers and r/YouTubeGrowth regularly recommend free, login-free monetization checkers. Open-source projects get passed around the most because creators trust them more than black-box apps.</p>
+      </details>
+
+      <details>
+        <summary>Does this tool store my data?</summary>
+        <p>No. Everything runs in your browser. Nothing is stored, logged, or sent to any server.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Built with ♥ by <a href="https://growytviews.com" target="_blank" rel="noopener">Grow YT Views</a>.
+        Free tools for YouTube creators.
+      </p>
+      <p class="small">
+        Not affiliated with YouTube or Google. All trademarks belong to their respective owners.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

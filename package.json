@@ -1,0 +1,35 @@
+{
+  "name": "youtube-monetization-tracker",
+  "version": "1.0.0",
+  "description": "A free YouTube Monetization Progress Tracker. Check how far you are from 1,000 subscribers and 4,000 watch hours. Open source, no signup, no login.",
+  "keywords": [
+    "youtube",
+    "youtube-monetization",
+    "monetization-tracker",
+    "monetization-checker",
+    "youtube-partner-program",
+    "watch-hours-calculator",
+    "youtube-creator-tools",
+    "ypp",
+    "youtube-analytics",
+    "creator-economy"
+  ],
+  "homepage": "https://growytviews.com/tools/youtube-monetization-tracker",
+  "bugs": {
+    "url": "https://github.com/growytviews/youtube-monetization-tracker/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/growytviews/youtube-monetization-tracker.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Grow YT Views",
+    "url": "https://growytviews.com"
+  },
+  "main": "index.html",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "preview": "open index.html || xdg-open index.html || start index.html"
+  }
+}
